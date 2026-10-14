@@ -15,6 +15,8 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response, 
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+import utils.transport
+import utils.session
 BASE = Path(__file__).parent
 DB_PATH = os.environ.get("DB_PATH", str(BASE / "meetly.db"))
 TOKEN_TTL, MAX_CALL, MAX_FAILS, LOCK_SECS = 12 * 3600, 8, 5, 600
